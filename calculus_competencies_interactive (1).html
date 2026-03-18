@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculus Competencies Interactive Review</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(','\\)'], ['$', '$']],
+        displayMath: [['\\[','\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f7f8fc;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --border: #d1d5db;
+      --success: #166534;
+      --success-bg: #dcfce7;
+      --warn: #92400e;
+      --warn-bg: #fef3c7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #eff6ff, #ffffff);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3 { margin-top: 0; }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 900px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-right: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+    }
+
+    .formula {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+
+    .scenario {
+      background: #f9fafb;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 12px 0 6px;
+    }
+
+    input, select, button {
+      width: 100%;
+      font: inherit;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    button {
+      width: auto;
+      background: var(--accent);
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 12px;
+      padding: 10px 16px;
+    }
+
+    button:hover { opacity: 0.96; }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+
+    .feedback.good {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .feedback.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .row { grid-template-columns: 1fr; }
+    }
+
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Calculus Competencies Interactive Review</h1>
+      <p class="subtitle">A single-page HTML activity with online LaTeX math rendering, real-world scenarios, and interactive checks for four core calculus competencies.</p>
+      <span class="pill">Functions</span>
+      <span class="pill">Differentiation</span>
+      <span class="pill">Integrals &amp; FTC</span>
+      <span class="pill">Differential Equations</span>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Competency 1 — Functions</h2>
+        <p><strong>The learner analyzes limits and continuity of functions to solve problems</strong> using polynomial, exponential, logarithmic, and trigonometric functions.</p>
+        <div class="scenario">
+          <strong>Scenario:</strong> A drone's height is modeled by different formulas during launch. Engineers need to know whether the height function is continuous so the control system does not fail unexpectedly.
+        </div>
+        <div class="formula">
+          Determine whether the function is continuous at \(x=2\):
+          \[
+          f(x)=\begin{cases}
+          x^2-1, & x&lt;2 \\
+          3, & x=2 \\
+          \ln(x+1), & x&gt;2
+          \end{cases}
+          \]
+        </div>
+        <label for="c1limit">Enter \(\lim_{x\to 2^-} f(x)\)</label>
+        <input id="c1limit" type="number" step="0.01" placeholder="Left-hand limit" />
+        <label for="c1right">Enter \(\lim_{x\to 2^+} f(x)\)</label>
+        <input id="c1right" type="number" step="0.01" placeholder="Right-hand limit" />
+        <label for="c1cont">Is the function continuous at \(x=2\)?</label>
+        <select id="c1cont">
+          <option value="">Choose one</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+        <button onclick="checkC1()">Check Competency 1</button>
+        <div id="c1fb" class="feedback"></div>
+      </section>
+
+      <section class="card">
+        <h2>Competency 2 — Differentiation</h2>
+        <p><strong>The learner applies rules of differentiation to solve problems involving rates of change, linear approximation, and optimization.</strong></p>
+        <div class="scenario">
+          <strong>Scenario:</strong> A company designs a rectangular garden beside a wall and has 40 meters of fencing for the other three sides. They want the largest possible area.
+        </div>
+        <div class="formula">
+          Let the width be \(x\). Then the length is \(40-2x\), so
+          \[
+          A(x)=x(40-2x)=40x-2x^2.
+          \]
+          Find \(A'(x)\) and the width that maximizes area.
+        </div>
+        <div class="row">
+          <div>
+            <label for="c2deriv">Coefficient of \(x\) in \(A'(x)\)</label>
+            <input id="c2deriv" type="number" step="0.01" placeholder="Example: -4" />
+          </div>
+          <div>
+            <label for="c2const">Constant term in \(A'(x)\)</label>
+            <input id="c2const" type="number" step="0.01" placeholder="Example: 40" />
+          </div>
+        </div>
+        <label for="c2max">Width that maximizes the area</label>
+        <input id="c2max" type="number" step="0.01" placeholder="x-value" />
+        <button onclick="checkC2()">Check Competency 2</button>
+        <div id="c2fb" class="feedback"></div>
+      </section>
+
+      <section class="card">
+        <h2>Competency 3 — Integrals and the Fundamental Theorem of Calculus</h2>
+        <p><strong>The learner evaluates definite and indefinite integrals using geometry and the Fundamental Theorem of Calculus.</strong></p>
+        <div class="scenario">
+          <strong>Scenario:</strong> A water tank is being filled, and the flow rate in gallons per minute is \(f(t)=t+1\). You need to determine the total water added and an accumulation function.
+        </div>
+        <div class="formula">
+          Evaluate
+          \[
+          \int_0^4 (t+1)\,dt
+          \]
+          and find an antiderivative of \(t+1\).
+        </div>
+        <label for="c3def">Definite integral value</label>
+        <input id="c3def" type="number" step="0.01" placeholder="Numerical value" />
+        <div class="row">
+          <div>
+            <label for="c3coeff">Coefficient of \(t^2\) in an antiderivative</label>
+            <input id="c3coeff" type="number" step="0.01" placeholder="Example: 0.5" />
+          </div>
+          <div>
+            <label for="c3linear">Coefficient of \(t\) in an antiderivative</label>
+            <input id="c3linear" type="number" step="0.01" placeholder="Example: 1" />
+          </div>
+        </div>
+        <button onclick="checkC3()">Check Competency 3</button>
+        <div id="c3fb" class="feedback"></div>
+      </section>
+
+      <section class="card">
+        <h2>Competency 4 — Differential Equations and Initial Value Problems</h2>
+        <p><strong>The learner solves separable differential equations and initial value problems.</strong></p>
+        <div class="scenario">
+          <strong>Scenario:</strong> A population grows at a rate proportional to its size. A scientist models the population with a separable differential equation and uses an initial condition to determine the specific solution.
+        </div>
+        <div class="formula">
+          Solve the initial value problem:
+          \[
+          \frac{dy}{dx}=2y, \qquad y(0)=3
+          \]
+          The general solution has the form \(y=Ce^{2x}\).
+        </div>
+        <label for="c4c">Find the value of \(C\)</label>
+        <input id="c4c" type="number" step="0.01" placeholder="Constant C" />
+        <label for="c4y1">Find \(y(1)\)</label>
+        <input id="c4y1" type="number" step="0.01" placeholder="Approximate value" />
+        <button onclick="checkC4()">Check Competency 4</button>
+        <div id="c4fb" class="feedback"></div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:20px;">
+      <h2>Teacher Notes</h2>
+      <ul>
+        <li>Math is rendered online with MathJax, so students need internet access.</li>
+        <li>Each competency includes a real-world prompt to connect procedures to meaning.</li>
+        <li>You can duplicate any section to add more practice items or randomized values.</li>
+        <li>This file can be hosted in GitHub Pages, Netlify, Vercel, Canvas, or another LMS that accepts HTML.</li>
+      </ul>
+      <p class="small">Extension idea: add Desmos or canvas-based graphs for limits, tangents, area, and slope fields.</p>
+    </section>
+  </div>
+
+  <script>
+    function setFeedback(id, ok, message) {
+      const el = document.getElementById(id);
+      el.className = 'feedback show ' + (ok ? 'good' : 'warn');
+      el.innerHTML = message;
+      if (window.MathJax) MathJax.typesetPromise();
+    }
+
+    function near(a, b, tol = 0.15) {
+      return Math.abs(a - b) <= tol;
+    }
+
+    function checkC1() {
+      const left = parseFloat(document.getElementById('c1limit').value);
+      const right = parseFloat(document.getElementById('c1right').value);
+      const cont = document.getElementById('c1cont').value;
+      const leftAns = 3;
+      const rightAns = Math.log(3);
+      const correct = near(left, leftAns) && near(right, rightAns) && cont === 'no';
+
+      if (correct) {
+        setFeedback('c1fb', true, 'Correct. \\(\\lim_{x\\to2^-}f(x)=3\\), but \\(\\lim_{x\\to2^+}f(x)=\\ln 3\\approx1.10\\). Since the one-sided limits are not equal, the function is not continuous at \\(x=2\\).');
+      } else {
+        setFeedback('c1fb', false, 'Check each side separately. For the left side, use \\(x^2-1\\) near 2. For the right side, use \\(\\ln(x+1)\\). Continuity requires matching one-sided limits and \\(f(2)\\).');
+      }
+    }
+
+    function checkC2() {
+      const coeff = parseFloat(document.getElementById('c2deriv').value);
+      const constant = parseFloat(document.getElementById('c2const').value);
+      const maxX = parseFloat(document.getElementById('c2max').value);
+      const correct = near(coeff, -4) && near(constant, 40) && near(maxX, 10);
+
+      if (correct) {
+        setFeedback('c2fb', true, 'Correct. \\(A\'(x)=40-4x\\). Setting the derivative equal to zero gives \\(40-4x=0\\), so the maximum occurs at \\(x=10\\).');
+      } else {
+        setFeedback('c2fb', false, 'Differentiate carefully: the derivative of \\(40x\\) is 40 and the derivative of \\(-2x^2\\) is \\(-4x\\). Then solve \\(A\'(x)=0\\).');
+      }
+    }
+
+    function checkC3() {
+      const def = parseFloat(document.getElementById('c3def').value);
+      const coeff = parseFloat(document.getElementById('c3coeff').value);
+      const linear = parseFloat(document.getElementById('c3linear').value);
+      const correct = near(def, 12) && near(coeff, 0.5) && near(linear, 1);
+
+      if (correct) {
+        setFeedback('c3fb', true, 'Correct. \\(\\int_0^4 (t+1)\\,dt = \\left[\\tfrac12 t^2+t\\right]_0^4 = 8+4 = 12\\). One antiderivative is \\(\\tfrac12 t^2+t+C\\).');
+      } else {
+        setFeedback('c3fb', false, 'Use the reverse power rule: \\(\\int t\\,dt=\\tfrac12 t^2\\) and \\(\\int 1\\,dt=t\\). Then apply the Fundamental Theorem of Calculus for the definite integral.');
+      }
+    }
+
+    function checkC4() {
+      const c = parseFloat(document.getElementById('c4c').value);
+      const y1 = parseFloat(document.getElementById('c4y1').value);
+      const correct = near(c, 3) && near(y1, 3 * Math.exp(2), 0.25);
+
+      if (correct) {
+        setFeedback('c4fb', true, 'Correct. Since \\(y(0)=3\\), we have \\(3=Ce^0\\), so \\(C=3\\). Therefore \\(y=3e^{2x}\\), and \\(y(1)=3e^2\\approx22.17\\).');
+      } else {
+        setFeedback('c4fb', false, 'Start with the general solution \\(y=Ce^{2x}\\). Use the initial condition \\(y(0)=3\\) to solve for \\(C\\), then substitute \\(x=1\\).');
+      }
+    }
+  </script>
+</body>
+</html>
